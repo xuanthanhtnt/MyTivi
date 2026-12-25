@@ -73,7 +73,7 @@ import java.util.Locale
 
 /**
  * Xem kênh toàn màn hình.
- *  ▲ / CH+  : kênh kế tiếp        ▼ / CH-  : kênh trước đó
+ *  ▼ / CH+  : kênh kế tiếp        ▲ / CH-  : kênh trước đó
  *  OK / ◄ ► : mở danh sách kênh   MENU     : thêm/bỏ yêu thích
  *  INFO     : hiện lại thanh thông tin
  *  BACK     : đóng danh sách, hoặc quay về màn hình chính
@@ -167,8 +167,8 @@ fun PlayerScreen(
             .onKeyEvent { e ->
                 if (showList || e.type != KeyEventType.KeyDown) return@onKeyEvent false
                 when (e.key) {
-                    Key.DirectionUp, Key.ChannelUp -> { move(+1); true }
-                    Key.DirectionDown, Key.ChannelDown -> { move(-1); true }
+                    Key.DirectionDown, Key.ChannelUp -> { move(+1); true }
+                    Key.DirectionUp, Key.ChannelDown -> { move(-1); true }
                     Key.DirectionCenter, Key.Enter, Key.NumPadEnter,
                     Key.DirectionLeft, Key.DirectionRight -> { showList = true; true }
                     Key.Menu -> { onToggleFavorite(current); infoTick++; true }
